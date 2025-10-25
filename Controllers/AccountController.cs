@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoPIM4Web.Models;
 using ProjetoPIM4Web.ViewModels;
@@ -68,9 +68,10 @@ namespace ProjetoPIM4Web.Controllers
 
                 Users users = new Users
                 {
-                    Fullname = model.Fullname,
+                    FirstName = model.FirstName, // Novo
+                    LastName = model.LastName,   // Novo
                     Email = model.Email,
-                    UserName = model.Email, // UserName é usado para o Identity, pode ser o email ou outro identificador único
+                    UserName = model.Email,
                     PhoneNumber = model.PhoneNumber,
                     EnterpriseId = model.EnterpriseId
                 };

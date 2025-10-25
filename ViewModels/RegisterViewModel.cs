@@ -1,19 +1,25 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace ProjetoPIM4Web.ViewModels
 {
     public class RegisterViewModel
     {
-        [Required(ErrorMessage = "O nome completo é obrigatório.")]
-        [Display(Name = "Nome Completo")]
-        public string Fullname { get; set; }
+        [Required(ErrorMessage = "O Nome é obrigatório.")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "O Nome deve ter entre 2 e 50 caracteres.")]
+        [Display(Name = "Nome")]
+        public string FirstName { get; set; }
+
+        [Required(ErrorMessage = "O Sobrenome é obrigatório.")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "O Sobrenome deve ter entre 2 e 50 caracteres.")]
+        [Display(Name = "Sobrenome")]
+        public string LastName { get; set; }
 
         [Required(ErrorMessage = "O e-mail é obrigatório.")]
-        [EmailAddress(ErrorMessage = "E-mail inválido.")]
+        [RegularExpression(@"^[a-zA-Z0-9._%+-]+@(gmail\.com|hotmail\.com)$", ErrorMessage = "O Email deve ser válido e pertencer aos domínios gmail.com ou hotmail.com.")]
         public string Email { get; set; }
 
         [Required(ErrorMessage = "O Telefone é obrigatório.")]
-        [Phone(ErrorMessage = "Número de telefone inválido.")]
+        [StringLength(15, MinimumLength = 8, ErrorMessage = "O Telefone deve ter entre 8 e 15 caracteres.")]
         [Display(Name = "Telefone")]
         public string PhoneNumber { get; set; }
 

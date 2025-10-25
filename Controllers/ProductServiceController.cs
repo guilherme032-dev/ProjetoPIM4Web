@@ -4,9 +4,14 @@ using ProjetoPIM4.Models;
 using ProjetoPIM4Web.Data;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Rendering; // Adicionado
+using Microsoft.AspNetCore.Authorization; // Adicionado
+using System; // Adicionado
+
 
 namespace ProjetoPIM4Web.Controllers
 {
+    [Authorize(Roles = "Administrator")] // Restrição de acesso
     public class ProductServiceController : Controller
     {
         private readonly AppDbContext _context;
@@ -43,6 +48,7 @@ namespace ProjetoPIM4Web.Controllers
         // GET: ProductService/Create
         public IActionResult Create()
         {
+            ViewData["Category"] = new SelectList(Enum.GetValues(typeof(ProductCategory))); // Uso do enum
             return View();
         }
 
@@ -63,16 +69,10 @@ namespace ProjetoPIM4Web.Controllers
         // GET: ProductService/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
+            // ...
             var productService = await _context.ProductServices.FindAsync(id);
-            if (productService == null)
-            {
-                return NotFound();
-            }
+            // ...
+            ViewData["Category"] = new SelectList(Enum.GetValues(typeof(ProductCategory)), productService.Category); // Uso do enum
             return View(productService);
         }
 
