@@ -1,9 +1,14 @@
-﻿@using Microsoft.AspNetCore.Identity;
+@using Microsoft.AspNetCore.Identity;
 @inject SignInManager<Users> signInManager;
+@inject UserManager<Users> userManager; // Novo
 
 <ul class="navbar-nav ms-auto">
-    @if(signInManager.IsSignedIn(User))
+    <ul class="navbar-nav ms-auto">
+     @if (signInManager.IsSignedIn(User))
     {
+        <li class="nav-item">
+            <span class="nav-link text-dark">Olá, @(User.Identity.IsAuthenticated ? (await userManager.GetUserAsync(User)).Fullname : "Usuário")!</span>
+        </li>
         <li class="nav-item">
             <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
         </li>

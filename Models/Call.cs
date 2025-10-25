@@ -39,10 +39,6 @@ namespace ProjetoPIM4.Models
         [ForeignKey("ProductServiceId")]
         public ProductService ProductService { get; set; }
 
-        // Campos para integração com IA
-        public string AiClassification { get; set; } // Classificação sugerida pela IA
-        public string AiSuggestedSolution { get; set; } // Solução sugerida pela IA
-        public string AiTechnicianRecommendation { get; set; } // Técnico recomendado pela IA
     }
 }
 

@@ -6,9 +6,11 @@ using ProjetoPIM4Web.Models;
 using ProjetoPIM4Web.ViewModels;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization; // Adicionado
 
 namespace ProjetoPIM4Web.Controllers
 {
+    [Authorize(Roles = "Administrator")] // Restrição de acesso
     public class UserController : Controller
     {
         private readonly UserManager<Users> _userManager;
@@ -56,15 +58,26 @@ namespace ProjetoPIM4Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new Users { UserName = model.Email, Email = model.Email, Fullname = model.Fullname, EnterpriseId = model.EnterpriseId, PhoneNumber = model.PhoneNumber };
-                var result = await _userManager.CreateAsync(user, model.Password);
-                if (result.Succeeded)
+                if (ModelState.IsValid)
                 {
-                    return RedirectToAction(nameof(Index));
-                }
-                foreach (var error in result.Errors)
-                {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    var user = new Users
+                    {
+                        UserName = model.Email,
+                        Email = model.Email,
+                        FirstName = model.FirstName, // Novo
+                        LastName = model.LastName,   // Novo
+                        EnterpriseId = model.EnterpriseId,
+                        PhoneNumber = model.PhoneNumber
+                    };
+                    var result = await _userManager.CreateAsync(user, model.Password);
+                    if (result.Succeeded)
+                    {
+                        return RedirectToAction(nameof(Index));
+                    }
+                    foreach (var error in result.Errors)
+                    {
+                        ModelState.AddModelError(string.Empty, error.Description);
+                    }
                 }
             }
             return View(model);
@@ -89,7 +102,7 @@ namespace ProjetoPIM4Web.Controllers
         // POST: User/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("Id,Fullname,EnterpriseId,PhoneNumber,Email,UserName")] Users user)
+        public async Task<IActionResult> Edit(string id, [Bind("Id,FirstName,LastName,EnterpriseId,PhoneNumber,Email,UserName")] Users user)
         {
             if (id != user.Id)
             {
@@ -101,11 +114,12 @@ namespace ProjetoPIM4Web.Controllers
                 try
                 {
                     var userToUpdate = await _userManager.FindByIdAsync(id);
-                    userToUpdate.Fullname = user.Fullname;
+                    userToUpdate.FirstName = user.FirstName; // Novo
+                    userToUpdate.LastName = user.LastName;   // Novo
                     userToUpdate.EnterpriseId = user.EnterpriseId;
                     userToUpdate.PhoneNumber = user.PhoneNumber;
                     userToUpdate.Email = user.Email;
-                    userToUpdate.UserName = user.Email; // UserName is usually the email
+                    userToUpdate.UserName = user.Email;
 
                     var result = await _userManager.UpdateAsync(userToUpdate);
                     if (result.Succeeded)
