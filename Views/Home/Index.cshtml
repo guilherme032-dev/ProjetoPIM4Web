@@ -4,8 +4,22 @@
     ViewData["Title"] = "Home Page";
 }
 
+<div class="home-content">
+    <div class="hero-section">
+        <div class="hero-image-container">
+            <img src="~/images/Exemplo_Home.jpg" alt="..." class="hero-image" />
+        </div>
+        <div class="hero-text-box">
+            <h2>SOBRE O SISTEMA <span class="ai-icon">AI</span></h2>
+            <p>ESTE SISTEMA FOI DESENVOLVIDO PARA AJUDAR AS EMPRESAS A AUTOMATIZAR E SIMPLIFICAR SEUS SERVIÇOS, AUMENTANDO A EFICIENCIA E A AGILIDADE NAS OPERAÇÕES - TUDO ISSO COM APOIO DA NOSSA INTELIGENCIA ARTIFICIAL.<a href="#"></a></p>
+        </div>
+    </div>
+</div>
+
+<hr style="margin-top: 50px; margin-bottom: 30px;" />
+
 <div class="text-center">
-    <h1 class="display-4">Bem-vindo ao Sistema de Helpdesk</h1>
+    <h1 class="display-4">Sobre o Sistema de Helpdesk</h1>
     <p>Explore nossos serviços disponíveis.</p>
 </div>
 
@@ -15,12 +29,12 @@
         @foreach (var service in Model)
         {
             <div class="col-md-4 mb-4">
-                <div class="card">
+                <div class="card" style="border: 1px solid #e0e0e0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
                     <div class="card-body">
-                        <h5 class="card-title">@service.Name</h5>
+                        <h5 class="card-title" style="font-weight: bold;">@service.Name</h5>
                         <h6 class="card-subtitle mb-2 text-muted">@service.Category</h6>
                         <p class="card-text">@service.Description</p>
-                        <a href="#" class="btn btn-primary">Saiba Mais</a>
+                        <a asp-controller="ProductService" asp-action="Details" asp-route-id="@service.Id" class="btn btn-sm" style="background-color: #6c757d; color: white;">Saiba Mais</a>
                     </div>
                 </div>
             </div>
@@ -28,7 +42,7 @@
     }
     else
     {
-        <div class="col-12">
+        <div class="col-12 text-center">
             <p>Nenhum serviço ativo disponível no momento.</p>
         </div>
     }

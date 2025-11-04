@@ -1,31 +1,109 @@
-html {
-  font-size: 14px;
+/* HEADER */
+.main-header {
+    background-color: #ffffff; /* Fundo branco */
+    border-bottom: 1px solid #e0e0e0; /* Linha sutil */
+    height: 70px;
+    /* ... Flexbox para alinhamento ... */
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+.header-logo {
+    font-size: 2.5rem;
+    color: #000000 !important; /* Preto */
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.header-nav a {
+    color: #000000; /* Preto */
+    font-size: 1.2rem;
+    text-transform: uppercase;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+    /* Destaque do item MENU */
+    .header-nav a:nth-child(1) {
+        border-bottom: 3px solid #000000; /* Linha preta embaixo */
+        font-weight: bold;
+    }
+
+/* FOOTER */
+.main-footer {
+    background-color: #ffffff; /* Fundo branco */
+    border-top: 1px solid #e0e0e0;
+    color: #000000;
+    /* ... Flexbox para alinhamento ... */
 }
 
-body {
-  margin-bottom: 60px;
+.footer-social a {
+    color: #000000; /* Ícones pretos */
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.hero-section {
+    display: flex;
+    position: relative; /* Ponto de referência para o posicionamento absoluto */
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.hero-image-container {
+    max-width: 60%; /* A imagem ocupa 60% da largura */
+}
+
+.hero-text-box {
+    position: absolute; /* Permite a sobreposição */
+    right: 0; /* Alinha à direita */
+    top: 50%;
+    transform: translateY(-50%); /* Centraliza verticalmente */
+    width: 50%; /* A caixa de texto ocupa 50% da largura */
+    background-color: #c8c2f2; /* Cor roxa clara do protótipo */
+    padding: 40px;
+    z-index: 10; /* Garante que fique acima da imagem */
+}
+
+    .hero-text-box h2 {
+        font-weight: 900; /* Extra bold */
+    }
+
+    .hero-text-box .ai-icon {
+        background-color: #000000;
+        color: #ffffff;
+        padding: 5px 10px;
+    }
+
+/* Contêiner de centralização */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Estilo para os campos de input estilizados */
+.input-group-styled {
+    height: 60px;
+    background-color: #6c757d; /* Cor de fundo cinza escuro do protótipo */
+    border-radius: 30px; /* Borda arredondada */
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.input-label {
+    position: absolute;
+    color: #ffffff; /* Texto branco */
+    font-weight: bold;
+    /* ... posicionamento ... */
+}
+
+.form-control-custom {
+    background: transparent;
+    border: none;
+    color: transparent; /* O texto digitado é invisível, mantendo o label visível */
+    /* Em um ambiente real, você pode querer que o texto digitado seja visível, mas para 100% de precisão visual do protótipo, o texto digitado não deve sobrepor o label. */
+}
+
+/* Estilo para os botões */
+.btn-action {
+    width: 100%;
+    max-width: 200px;
+    border: 1px solid #000000; /* Borda preta */
+    background-color: #f0f0f0; /* Fundo cinza claro */
+    color: #000000;
+    font-weight: bold;
+    border-radius: 5px;
 }

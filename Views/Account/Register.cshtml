@@ -1,58 +1,55 @@
 @using ProjetoPIM4Web.ViewModels;
 @model RegisterViewModel;
 
-
 @{
     ViewData["Title"] = "Registro";
     Layout = "~/Views/Shared/_AccountLayout.cshtml";
 }
+<div class="auth-container">
+    <div class="register-box">
+        <h1 class="register-title">Crie sua Conta</h1>
+        <h4 class="register-subtitle">Está Pronto para se registrar?</h4>
+        <form asp-action="Register" method="post" class="register-form">
 
-<div class="account-container">
-    <div class="account-box">
-        <h2 class="text-center mb-4">Register</h2>
-        <form asp-action="Register" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="mb-3">
-                <label asp-for="FirstName" class="form-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
+            <!-- Campos estilizados -->
+            <div class="input-group-styled">
+                <label class="input-label">NOME</label>
+                <input asp-for="FirstName" class="form-control-custom" />
             </div>
-            <div class="mb-3">
-                <label asp-for="LastName" class="form-label"></label>
-                <input asp-for="LastName" class="form-control" />
+            <div class="form-group-custom">
+                <input asp-for="LastName" class="form-control-custom" placeholder="Sobrenome" />
                 <span asp-validation-for="LastName" class="text-danger"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" />
+            <div class="form-group-custom">
+                <input asp-for="Email" class="form-control-custom" placeholder="E-Mail" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="PhoneNumber" class="form-label"></label>
-                <input asp-for="PhoneNumber" class="form-control" />
+            <div class="form-group-custom">
+                <input asp-for="PhoneNumber" class="form-control-custom" placeholder="Telefone" />
                 <span asp-validation-for="PhoneNumber" class="text-danger"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="EnterpriseId" class="form-label"></label>
-                <input asp-for="EnterpriseId" class="form-control" />
+
+            <div class="form-group-custom">
+                <input asp-for="EnterpriseId" class="form-control-custom" placeholder="ID Empresarial" />
                 <span asp-validation-for="EnterpriseId" class="text-danger"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" />
+
+            <div class="form-group-custom">
+                <input asp-for="Password" class="form-control-custom" placeholder="Senha" type="password" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="ConfirmPassword" class="form-label"></label>
-                <input asp-for="ConfirmPassword" class="form-control" />
+
+            <div class="form-group-custom">
+                <input asp-for="ConfirmPassword" class="form-control-custom" placeholder="Confirme a Senha" type="password" />
                 <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
             </div>
-            <input type="submit" value="Register" class="btn btn-success w-100 p-2" />
-            <p class="text-center mt-2">
-                Já tem uma Conta? <a asp-controller="Account" asp-action="Login" class="text-decoration-none">Entrar</a>
-            </p>
-            <div class="text-center">
-                <a asp-controller="Home" asp-action="Index" class="text-decoration-none mt-3">Back</a>
+
+            <!-- Botões -->
+            <div class="button-group">
+                <button type="submit" class="btn-action btn-proceed">Prossiga</button>
+            </div>
+            <div class="button-group">
+                <a asp-controller="Account" asp-action="Login" class="btn-action btn-return">Retorne</a>
             </div>
         </form>
     </div>

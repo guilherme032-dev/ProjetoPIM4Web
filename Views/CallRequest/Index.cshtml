@@ -1,0 +1,129 @@
+@model ProjetoPIM4Web.Models.Call
+
+@{
+    ViewData["Title"] = "Gerar Solicitação de Chamado com IA";
+}
+
+<div class="page-header">
+    <h1>@ViewData["Title"]</h1>
+    <p>Utilize o assistente de IA para tirar dúvidas e preencha o formulário abaixo para abrir um novo chamado.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Assistente de Helpdesk (IA)</h4>
+            </div>
+            <div class="card-body">
+                <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                    <p class="text-muted">Olá! Eu sou seu assistente virtual. Pergunte sobre o sistema ou sobre como formular seu chamado.</p>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="user-message" class="form-control" placeholder="Digite sua mensagem...">
+                    <button class="btn btn-custom" type="button" id="send-button">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Formulário de Chamado</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Title" class="control-label"></label>
+                        <input asp-for="Title" class="form-control form-control-custom" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Description" class="control-label"></label>
+                        <textarea asp-for="Description" class="form-control form-control-custom" rows="4"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="ProductServiceId" class="control-label"></label>
+                        <select asp-for="ProductServiceId" class="form-control form-control-custom" asp-items="ViewBag.ProductServiceId"></select>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="Priority" class="control-label"></label>
+                        <select asp-for="Priority" class="form-control form-control-custom">
+                            <option value="Baixa">Baixa</option>
+                            <option value="Média">Média</option>
+                            <option value="Alta">Alta</option>
+                            <option value="Urgente">Urgente</option>
+                        </select>
+                        <span asp-validation-for="Priority" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="submit" value="Abrir Chamado" class="btn btn-custom w-100" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            // Função para adicionar mensagem ao chat
+            function appendMessage(sender, message) {
+                const chatBox = $('#chat-box');
+                const senderClass = sender === 'IA' ? 'text-primary' : 'text-secondary';
+                const alignment = sender === 'IA' ? 'text-start' : 'text-end';
+                const messageHtml = `<div class="${alignment}"><small class="fw-bold ${senderClass}">${sender}:</small> ${message}</div>`;
+                chatBox.append(messageHtml);
+                chatBox.scrollTop(chatBox[0].scrollHeight); // Scroll para o final
+            }
+
+            // Evento de clique no botão Enviar
+            $('#send-button').click(function () {
+                sendMessage();
+            });
+
+            // Evento de tecla Enter no campo de mensagem
+            $('#user-message').keypress(function (e) {
+                if (e.which === 13) { // 13 é o código da tecla Enter
+                    e.preventDefault(); // Previne a submissão do formulário
+                    sendMessage();
+                }
+            });
+
+            function sendMessage() {
+                const userMessage = $('#user-message').val();
+                if (userMessage.trim() === '') return;
+
+                appendMessage('Você', userMessage);
+                $('#user-message').val(''); // Limpa o campo
+
+                // Envia a mensagem para o Controller
+                $.ajax({
+                    url: '@Url.Action("Chat", "CallRequest")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ message: userMessage }),
+                    success: function (data) {
+                        appendMessage('IA', data.response);
+                    },
+                    error: function () {
+                        appendMessage('IA', 'Desculpe, houve um erro ao conectar com o assistente de IA.');
+                    }
+                });
+            }
+        });
+    </script>
+}

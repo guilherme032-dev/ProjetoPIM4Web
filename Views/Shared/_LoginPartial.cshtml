@@ -1,26 +1,21 @@
-@using Microsoft.AspNetCore.Identity;
-@inject SignInManager<Users> signInManager;
-@inject UserManager<Users> userManager; // Novo
+@using Microsoft.AspNetCore.Identity
+@using ProjetoPIM4Web.Models
+@inject SignInManager<Users> SignInManager
+@inject UserManager<Users> UserManager
 
-<ul class="navbar-nav ms-auto">
-    <ul class="navbar-nav ms-auto">
-     @if (signInManager.IsSignedIn(User))
-    {
-        <li class="nav-item">
-            <span class="nav-link text-dark">Olá, @(User.Identity.IsAuthenticated ? (await userManager.GetUserAsync(User)).Fullname : "Usuário")!</span>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Logout">Logout</a>
-        </li>
-    }
-    else
-    {
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Login</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">Register</a>
-        </li>
-    }
-
-</ul>
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    <div class="user-profile">
+        <i class="fas fa-user-circle"></i>
+        <span>@user.FirstName</span>
+    </div>
+    <form class="form-inline" asp-controller="Account" asp-action="Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post" style="margin-left: 10px;">
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Sair</button>
+    </form>
+}
+else
+{
+    <a asp-controller="Account" asp-action="Login" class="btn btn-sm btn-outline-secondary">LOGIN</a>
+    <a asp-controller="Account" asp-action="Register" class="btn btn-sm btn-outline-secondary" style="margin-left: 5px;">REGISTRAR</a>
+}

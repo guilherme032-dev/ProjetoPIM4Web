@@ -1,12 +1,20 @@
+using ProjetoPIM4.Models;
 using ProjetoPIM4Web.Models;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ProjetoPIM4.Models
+namespace ProjetoPIM4Web.Models
 {
     public class Call
     {
+        public enum CallStatus
+        {
+            Pendente,
+            Em_Progresso,
+            Concluido
+        }
+
         [Key]
         public int Id { get; set; }
 
@@ -23,7 +31,7 @@ namespace ProjetoPIM4.Models
         public DateTime? ClosedDate { get; set; }
 
         [Required(ErrorMessage = "O status do chamado é obrigatório.")]
-        public string Status { get; set; } = "Aberto"; // Ex: Aberto, Em Andamento, Resolvido, Fechado
+        public CallStatus Status { get; set; } = CallStatus.Pendente;
 
         public string Priority { get; set; } = "Baixa"; // Ex: Baixa, Média, Alta, Urgente
 
@@ -38,6 +46,9 @@ namespace ProjetoPIM4.Models
         public int ProductServiceId { get; set; }
         [ForeignKey("ProductServiceId")]
         public ProductService ProductService { get; set; }
+
+        
+
 
     }
 }

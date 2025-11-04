@@ -1,0 +1,141 @@
+:root {
+    --primary-color: #000000; /* Preto para texto principal */
+    --secondary-color: #1a1a1a; /* Cinza escuro para fundo de elementos */
+    --accent-color: #6c757d; /* Cinza claro para botões/links secundários */
+    --header-height: 70px; /* Aumentado para acomodar a fonte maior */
+    --footer-height: 40px;
+}
+
+/* Estilo para centralizar o contêiner de Login/Registro */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Estilo para o formulário em si */
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+body {
+    padding-top: var(--header-height);
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.main-header {
+    background-color: #2c3e50; /* Cinza escuro */
+    border-bottom: none; /* Removida a borda */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: var(--header-height);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px; /* Aumentado o espaçamento lateral */
+}
+
+.header-logo {
+    font-size: 4rem; /* Tamanho do logo aumentado */
+    font-weight: bold;
+    color: #ffffff !important; /* Cor branca */
+    text-decoration: none;
+}
+
+    .header-logo span {
+        color: #bdc3c7; /* Cor cinza claro para o "ICK" */
+    }
+
+.header-nav a {
+    color: #ffffff; /* Cor branca para os links */
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 2rem; /* Tamanho da fonte aumentado */
+    font-weight: 500;
+}
+
+.header-actions .search-icon,
+.header-actions .fa-language {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-left: 15px;
+}
+
+/* FOOTER */
+.main-footer {
+    background-color: #2c3e50; /* Mesma cor do header */
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: var(--footer-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-social a {
+    color: white;
+    margin: 0 10px;
+    font-size: 1.2rem;
+}
+
+/* ESTILO DA TABELA PERSONALIZADO */
+.table-container-custom {
+    width: 80%; /* Largura da tabela aumentada */
+    margin: 40px auto; /* Centraliza a tabela na página com margem superior/inferior */
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.table-custom {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .table-custom thead {
+        background-color: #34495e; /* Fundo do cabeçalho da tabela */
+        color: #ffffff;
+    }
+
+    .table-custom th,
+    .table-custom td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .table-custom tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.btn-custom {
+    background-color: #3498db;
+    color: white;
+}
+
+.link-small {
+    font-size: 0.9rem;
+}

@@ -1,66 +1,61 @@
-@model ProjetoPIM4.Models.Call
+@model ProjetoPIM4Web.Models.Call
 
 @{
     ViewData["Title"] = "Detalhes do Chamado";
 }
 
-<h1>Detalhes</h1>
+<div class="page-header">
+    <h1>@ViewData["Title"]</h1>
+</div>
 
-<div>
-    <h4>Chamado</h4>
-    <hr />
+<div class="card shadow-sm p-4">
     <dl class="row">
-        <dt class="col-sm-2">
+        <dt class="col-sm-3">
             @Html.DisplayNameFor(model => model.Title)
         </dt>
-        <dd class="col-sm-10">
+        <dd class="col-sm-9">
             @Html.DisplayFor(model => model.Title)
         </dd>
-        <dt class="col-sm-2">
+        <dt class="col-sm-3">
             @Html.DisplayNameFor(model => model.Description)
         </dt>
-        <dd class="col-sm-10">
+        <dd class="col-sm-9">
             @Html.DisplayFor(model => model.Description)
         </dd>
-        <dt class="col-sm-2">
+        <dt class="col-sm-3">
             @Html.DisplayNameFor(model => model.OpenedDate)
         </dt>
-        <dd class="col-sm-10">
+        <dd class="col-sm-9">
             @Html.DisplayFor(model => model.OpenedDate)
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClosedDate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClosedDate)
-        </dd>
-        <dt class="col-sm-2">
+        <dt class="col-sm-3">
             @Html.DisplayNameFor(model => model.Status)
         </dt>
-        <dd class="col-sm-10">
+        <dd class="col-sm-9">
             @Html.DisplayFor(model => model.Status)
         </dd>
-        <dt class="col-sm-2">
+        <dt class="col-sm-3">
             @Html.DisplayNameFor(model => model.Priority)
         </dt>
-        <dd class="col-sm-10">
+        <dd class="col-sm-9">
             @Html.DisplayFor(model => model.Priority)
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.User.Fullname)
+        <dt class="col-sm-3">
+            Usuário
         </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.User.Fullname)
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.User.FirstName) @Html.DisplayFor(model => model.User.LastName) (@Html.DisplayFor(model => model.User.EnterpriseId))
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ProductService.Name)
+        <dt class="col-sm-3">
+            Produto/Serviço
         </dt>
-        <dd class="col-sm-10">
+        <dd class="col-sm-9">
             @Html.DisplayFor(model => model.ProductService.Name)
         </dd>
     </dl>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model.Id">Editar</a> |
-    <a asp-action="Index">Voltar para a Lista</a>
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-custom">Editar Status</a> |
+    <a asp-action="Index" class="link-small">Voltar para a Lista</a>
 </div>

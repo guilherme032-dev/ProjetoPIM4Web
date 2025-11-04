@@ -1,45 +1,43 @@
-﻿@using ProjetoPIM4Web.ViewModels;
+@using ProjetoPIM4Web.ViewModels;
 @model LoginViewModel;
 
 @{
     ViewData["Title"] = "Login";
-    Layout = "~/Views/Shared/_AccountLayout.cshtml";
+    Layout = "~/Views/Shared/_AccountLayout.cshtml"; // Mantém o layout de conta
 }
 
-<div class="account-container">
-    <div class="account-box">
-        <h2 class="text-center mb-4">Login</h2>
-        <form asp-action="Login" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="mb-3">
-                <label asp-for="EnterpriseId" class="form-label"></label>
-                <input asp-for="EnterpriseId" class="form-control" />
-                <span asp-validation-for="EnterpriseId" class="text-danger"></span>
+<div class="auth-container">
+    <div class="login-box">
+        <h1 class="login-title">Login</h1>
+        <h4 class="login-subtitle">Bem-Vindo de volta</h4>
+        <form asp-action="Login" method="post" class="login-form">
+
+            <!-- Campo ID Empresarial -->
+            <div class="input-group-styled">
+                <label class="input-label">ID Empresarial</label>
+                <input asp-for="EnterpriseId" class="form-control-custom" />
             </div>
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password" class="text-danger"></span>
+
+            <!-- Campo Senha -->
+            <div class="input-group-styled">
+                <label class="input-label">Senha</label>
+                <input asp-for="Password" class="form-control-custom" type="password" />
             </div>
-            <div class="float-end">
-                <a asp-controller="Account" asp-action="VerifyEmail" class="text-decoration-none">
-                    Forgot password?
-                </a>
+
+            <!-- Botões -->
+            <div class="button-group">
+                <button type="submit" class="btn-action btn-enter">Entrar</button>
             </div>
-            <div class="form-check mb-3">
-                <label class="form-check-label">
-                    <input asp-for="RememberMe" class="form-check-input" />
-                    @Html.DisplayNameFor(a => a.RememberMe)
-                </label>
+            <div class="button-group">
+                <a asp-action="VerifyEmail" class="btn-action btn-forgot-password">Esqueci senha</a>
             </div>
-            <input type="submit" value="Login" class="btn btn-success w-100 p-2" />
-            <p class="text-center mt-2">
-                Don't have an account? <a asp-controller="Account" asp-action="Register" class="text-decoration-none">Register</a>
+
+            <p class="register-link-text">
+                Ainda não criou a conta?
+                <a asp-controller="Account" asp-action="Register" class="register-link">Clique aqui e crie uma</a>
             </p>
-            <div class="text-center">
-                <a asp-controller="Home" asp-action="Index" class="text-decoration-none mt-3">Back</a>
-            </div>
         </form>
+        <p class="source-text">Fonte: Própria Autoria</p>
     </div>
 </div>
 

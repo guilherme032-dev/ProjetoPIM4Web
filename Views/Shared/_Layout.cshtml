@@ -1,45 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - ProjetoPIM4Web</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ProjetoPIM4Web.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">ProjetoPIM4Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <partial name="_LoginPartial" />
-                    </ul>
-                </div>
-            </div>
+    <header class="main-header">
+        <a class="header-logo" asp-area="" asp-controller="Home" asp-action="Index">CL<span>ICK</span></a>
+
+        <nav class="header-nav">
+            <a asp-area="" asp-controller="Home" asp-action="Index">MENU</a>
+            <a asp-area="" asp-controller="ProductService" asp-action="Index">PRODUTOS</a>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">EMPRESA</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index">SOBRE</a>
+
+            @if (User.Identity.IsAuthenticated && !User.IsInRole("Administrator"))
+            {
+                <a asp-area="" asp-controller="CallRequest" asp-action="Index">GERAR CHAMADO</a>
+            }
+
+            @if (User.IsInRole("Administrator"))
+            {
+                <a asp-area="" asp-controller="User" asp-action="Index">USUÁRIOS</a>
+                <a asp-area="" asp-controller="Call" asp-action="Index">GERENCIAR</a> 
+            }
         </nav>
+
+        <div class="header-actions">
+            <i class="fas fa-search search-icon"></i>
+            <partial name="_LoginPartial" /> <!-- Renderiza o ícone de usuário e "COUNT ACESS" -->
+            <i class="fas fa-language"></i>
+        </div>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
-            @RenderBody()
+            @RenderBody() <!-- Onde o conteúdo de cada página (Home, Login, etc.) é injetado -->
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - ProjetoPIM4Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Política e Privacidade</a>
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p>Email: contato@click.com</p>
+                <p>Telefone: (11) 99999-9999</p>
+            </div>
+            <div class="footer-social">
+                <h4>Redes Sociais</h4>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 CLICK. TODOS OS DIREITOS RESERVADOS.
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
