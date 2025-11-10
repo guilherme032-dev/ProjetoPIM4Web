@@ -1,4 +1,3 @@
-using ProjetoPIM4.Models;
 using ProjetoPIM4Web.Models;
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -6,15 +5,15 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ProjetoPIM4Web.Models
 {
+    public enum CallStatus
+    {
+        Pendente,
+        Em_Progresso,
+        Concluido
+    }
+
     public class Call
     {
-        public enum CallStatus
-        {
-            Pendente,
-            Em_Progresso,
-            Concluido
-        }
-
         [Key]
         public int Id { get; set; }
 
@@ -28,6 +27,7 @@ namespace ProjetoPIM4Web.Models
         [Required(ErrorMessage = "A data de abertura do chamado é obrigatória.")]
         public DateTime OpenedDate { get; set; } = DateTime.Now;
 
+        // Propriedade para registrar a data de fechamento do chamado
         public DateTime? ClosedDate { get; set; }
 
         [Required(ErrorMessage = "O status do chamado é obrigatório.")]
@@ -45,9 +45,9 @@ namespace ProjetoPIM4Web.Models
         [Required(ErrorMessage = "O produto/serviço relacionado é obrigatório.")]
         public int ProductServiceId { get; set; }
         [ForeignKey("ProductServiceId")]
-        public ProductService ProductService { get; set; }
+        public Product Product { get; set; } // NOVO: Referência ao modelo Product
 
-        
+
 
 
     }

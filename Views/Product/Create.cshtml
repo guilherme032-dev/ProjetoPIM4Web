@@ -1,7 +1,7 @@
-@model ProjetoPIM4.Models.ProductService
+@model ProjetoPIM4Web.Models.Product
 
 @{
-    ViewData["Title"] = "Criar Produto/Serviço";
+    ViewData["Title"] = "Adicionar Novo Produto";
 }
 
 <h1>Criar</h1>
@@ -26,6 +26,31 @@
                 <label asp-for="Description" class="control-label"></label>
                 <textarea asp-for="Description" class="form-control"></textarea>
                 <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProductId" class="control-label"></label>
+                <textarea asp-for="ProductId" class="form-control"></textarea>
+                <span asp-validation-for="ProductId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <textarea asp-for="Price" class="form-control"></textarea>
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FabricationDate" class="control-label"></label>
+                <textarea asp-for="FabricationDate" class="form-control"></textarea>
+                <span asp-validation-for="FabricationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ValidityDate" class="control-label"></label>
+                <textarea asp-for="ValidityDate" class="form-control"></textarea>
+                <span asp-validation-for="ValidityDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="InStock" class="control-label"></label>
+                <textarea asp-for="InStock" class="form-control"></textarea>
+                <span asp-validation-for="InStock" class="text-danger"></span>
             </div>
             <div class="form-group form-check">
                 <label class="form-check-label">

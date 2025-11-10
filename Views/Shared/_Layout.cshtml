@@ -13,20 +13,20 @@
         <a class="header-logo" asp-area="" asp-controller="Home" asp-action="Index">CL<span>ICK</span></a>
 
         <nav class="header-nav">
-            <a asp-area="" asp-controller="Home" asp-action="Index">MENU</a>
-            <a asp-area="" asp-controller="ProductService" asp-action="Index">PRODUTOS</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index">MENU PRINCIPAL</a>
+            <a asp-area="" asp-controller="Product" asp-action="Index">GERENCIAR PRODUTOS</a>
             <a asp-area="" asp-controller="Home" asp-action="Privacy">EMPRESA</a>
             <a asp-area="" asp-controller="Home" asp-action="Index">SOBRE</a>
 
-            @if (User.Identity.IsAuthenticated && !User.IsInRole("Administrator"))
+            @if (User.Identity.IsAuthenticated)
             {
                 <a asp-area="" asp-controller="CallRequest" asp-action="Index">GERAR CHAMADO</a>
             }
 
             @if (User.IsInRole("Administrator"))
             {
-                <a asp-area="" asp-controller="User" asp-action="Index">USUÁRIOS</a>
-                <a asp-area="" asp-controller="Call" asp-action="Index">GERENCIAR</a> 
+                <a asp-area="" asp-controller="User" asp-action="Index">GERENCIAR USUÁRIOS</a>
+                <a asp-area="" asp-controller="Call" asp-action="Index">GERENCIAR CHAMADOS</a>
             }
         </nav>
 

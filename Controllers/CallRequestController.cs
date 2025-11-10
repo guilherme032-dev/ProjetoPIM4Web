@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using ProjetoPIM4.Models;
 using ProjetoPIM4Web.Data;
 using ProjetoPIM4Web.Models;
 using ProjetoPIM4Web.Services;
@@ -32,7 +31,7 @@ namespace ProjetoPIM4Web.Controllers
         public async Task<IActionResult> Index()
         {
             // Prepara os dados para o formulário de chamado
-            ViewData["ProductServiceId"] = new SelectList(_context.ProductServices, "Id", "Name");
+            ViewData["ProductServiceId"] = new SelectList(_context.Products, "Id", "ProductName");
 
             // Retorna a view com o formulário de chamado e a interface de chat
             return View();
@@ -52,34 +51,87 @@ namespace ProjetoPIM4Web.Controllers
             return Json(new { response = response });
         }
 
-        // POST: CallRequest/Create
-        // Cria um novo chamado no banco de dados
+        // ---------- NOVO: endpoint AJAX para criar chamado via JSON ----------
+        // POST: CallRequest/CreateAjax
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Title,Description,ProductServiceId,Priority")] Call call)
+        public async Task<IActionResult> CreateAjax([FromBody] CreateCallModel model)
         {
-            if (ModelState.IsValid)
+            if (model == null || string.IsNullOrWhiteSpace(model.Description))
+                return BadRequest(new { success = false, error = "Descrição vazia." });
+
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+                return Unauthorized(new { success = false, error = "Usuário não encontrado." });
+
+            // 1. Preenchimento Automático dos Campos
+            var call = new Call
             {
-                var user = await _userManager.GetUserAsync(User);
-                if (user == null)
-                {
-                    return NotFound($"Não foi possível carregar o usuário com ID '{_userManager.GetUserId(User)}'.");
-                }
+                Description = model.Description,
+                UserId = user.Id,
+                OpenedDate = System.DateTime.Now,
+                Status = CallStatus.Pendente, // Status inicial: Pendente
+                // Título: Usa as primeiras 50 letras da descrição
+                Title = "Chamado Rápido - " + model.Description.Substring(0, Math.Min(model.Description.Length, 50)),
+                Priority = "Baixa" // Prioridade padrão
+            };
 
-                call.UserId = user.Id;
-                call.OpenedDate = System.DateTime.Now;
-                call.Status = CallStatus.Pendente; // Status inicial
+            // 2. Tenta obter o primeiro ProductServiceId disponível
+            var defaultProductService = await _context.Products.FirstOrDefaultAsync();
+            call.ProductServiceId = defaultProductService?.Id ?? 1; // Usa o primeiro ID ou 1 como fallback
 
-                _context.Add(call);
-                await _context.SaveChangesAsync();
+            // 3. Salva no banco de dados
+            _context.Calls.Add(call);
+            await _context.SaveChangesAsync();
 
-                TempData["SuccessMessage"] = "Chamado aberto com sucesso! Acompanhe o status na seção 'Gerenciamento de Chamados'.";
+            return Json(new { success = true, callId = call.Id });
+        }
+        // --------------------------------------------------------------------
+
+
+        // POST: CallRequest/Create
+        // Cria um novo chamado no banco de dados a partir de uma descrição simples.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(string description)
+        {
+            // 1. Validação da Descrição
+            if (string.IsNullOrWhiteSpace(description))
+            {
+                TempData["ErrorMessage"] = "A descrição do chamado não pode ser vazia.";
                 return RedirectToAction(nameof(Index));
             }
 
-            // Se o modelo não for válido, recarrega a view com os dados
-            ViewData["ProductServiceId"] = new SelectList(_context.ProductServices, "Id", "Name", call.ProductServiceId);
-            return View("Index", call);
+            // 2. Obtenção do Usuário Logado
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null)
+            {
+                TempData["ErrorMessage"] = $"Não foi possível carregar o usuário com ID '{_userManager.GetUserId(User)}'.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            // 3. Preenchimento Automático dos Campos
+            var call = new Call
+            {
+                Description = description,
+                UserId = user.Id,
+                OpenedDate = System.DateTime.Now,
+                Status = ProjetoPIM4Web.Models.CallStatus.Pendente, // Status inicial: Pendente
+                // Título: Usa as primeiras 50 letras da descrição
+                Title = "Chamado Rápido - " + description.Substring(0, Math.Min(description.Length, 50)),
+                Priority = "Baixa" // Prioridade padrão
+            };
+
+            // 4. Tenta obter o primeiro ProductServiceId disponível
+            var defaultProductService = await _context.Products.FirstOrDefaultAsync();
+            call.ProductServiceId = defaultProductService?.Id ?? 1; // Usa o primeiro ID ou 1 como fallback
+
+            // 5. Salva no banco de dados
+            _context.Add(call);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Chamado aberto com sucesso! Acompanhe o status na seção 'Gerenciamento de Chamados'.";
+            return RedirectToAction(nameof(Index));
         }
     }
 
@@ -87,6 +139,11 @@ namespace ProjetoPIM4Web.Controllers
     public class ChatMessageModel
     {
         public string Message { get; set; }
+    }
+
+    public class CreateCallModel
+    {
+        public string Description { get; set; }
     }
 }
 

@@ -9,7 +9,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllersWithViews();
-builder.Services.AddSingleton<OllamaAssistant>();
 builder.Services.AddDbContext<AppDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
@@ -28,6 +27,15 @@ builder.Services.AddIdentity<Users, IdentityRole>(options =>
     .AddDefaultTokenProviders()
     .AddRoles<IdentityRole>(); // Novo
 
+// Registra o OllamaAssistant para injeção (scoped ou singleton)
+builder.Services.AddSingleton<ProjetoPIM4Web.Services.OllamaAssistant>(sp =>
+{
+    // você pode ler a url do Ollama do appsettings se quiser
+    var config = sp.GetRequiredService<IConfiguration>();
+    var host = config["Ollama:Host"] ?? "http://localhost:11434";
+    return new ProjetoPIM4Web.Services.OllamaAssistant(host);
+});
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -35,7 +43,7 @@ using (var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
     var userManager = services.GetRequiredService<UserManager<Users>>();
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-    await SeedData.Initialize(userManager, roleManager); // Novo
+    await SeedData.Initialize(services, userManager, roleManager); // CORRIGIDO
 }
 
 // Configure the HTTP request pipeline.

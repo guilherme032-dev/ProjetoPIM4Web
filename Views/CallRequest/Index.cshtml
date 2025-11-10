@@ -1,128 +1,131 @@
-@model ProjetoPIM4Web.Models.Call
-
+@using Microsoft.AspNetCore.Antiforgery
+@inject IAntiforgery Xsrf
 @{
-    ViewData["Title"] = "Gerar Solicitação de Chamado com IA";
+    ViewData["Title"] = "Abrir Chamado";
+    var antiforgeryToken = Xsrf.GetAndStoreTokens(Context).RequestToken;
 }
 
-<div class="page-header">
-    <h1>@ViewData["Title"]</h1>
-    <p>Utilize o assistente de IA para tirar dúvidas e preencha o formulário abaixo para abrir um novo chamado.</p>
-</div>
+<div class="container">
+    <h2>Abrir Chamado (Assistente IA)</h2>
 
-<div class="row">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">Assistente de Helpdesk (IA)</h4>
-            </div>
-            <div class="card-body">
-                <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-                    <p class="text-muted">Olá! Eu sou seu assistente virtual. Pergunte sobre o sistema ou sobre como formular seu chamado.</p>
-                </div>
-                <div class="input-group">
-                    <input type="text" id="user-message" class="form-control" placeholder="Digite sua mensagem...">
-                    <button class="btn btn-custom" type="button" id="send-button">Enviar</button>
-                </div>
-            </div>
-        </div>
+    <!-- Chat box -->
+    <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <p class="text-muted">Olá! Eu sou seu assistente virtual. Pergunte sobre o sistema ou sobre como formular seu chamado.</p>
     </div>
 
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-success text-white">
-                <h4 class="mb-0">Formulário de Chamado</h4>
-            </div>
-            <div class="card-body">
-                <form asp-action="Create">
-                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <!-- input de usuário -->
+    <div class="input-group">
+        <input type="text" id="user-message" class="form-control" placeholder="Digite sua mensagem...">
+        <button class="btn btn-custom" type="button" id="send-button">Enviar</button>
+    </div>
 
-                    <div class="form-group mb-3">
-                        <label asp-for="Title" class="control-label"></label>
-                        <input asp-for="Title" class="form-control form-control-custom" />
-                        <span asp-validation-for="Title" class="text-danger"></span>
-                    </div>
+    <!-- hidden form com antiforgery token (necessário para chamadas AJAX seguras) -->
+    <form id="anti-forgery-form">@Html.AntiForgeryToken()</form>
 
-                    <div class="form-group mb-3">
-                        <label asp-for="Description" class="control-label"></label>
-                        <textarea asp-for="Description" class="form-control form-control-custom" rows="4"></textarea>
-                        <span asp-validation-for="Description" class="text-danger"></span>
-                    </div>
 
-                    <div class="form-group mb-3">
-                        <label asp-for="ProductServiceId" class="control-label"></label>
-                        <select asp-for="ProductServiceId" class="form-control form-control-custom" asp-items="ViewBag.ProductServiceId"></select>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label asp-for="Priority" class="control-label"></label>
-                        <select asp-for="Priority" class="form-control form-control-custom">
-                            <option value="Baixa">Baixa</option>
-                            <option value="Média">Média</option>
-                            <option value="Alta">Alta</option>
-                            <option value="Urgente">Urgente</option>
-                        </select>
-                        <span asp-validation-for="Priority" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <input type="submit" value="Abrir Chamado" class="btn btn-custom w-100" />
-                    </div>
-                </form>
-            </div>
-        </div>
+    <div class="mt-2">
+        <button id="create-call-button" class="btn btn-primary">Criar Chamado (também cria no sistema)</button>
     </div>
 </div>
 
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-
     <script>
-        $(document).ready(function () {
-            // Função para adicionar mensagem ao chat
-            function appendMessage(sender, message) {
-                const chatBox = $('#chat-box');
-                const senderClass = sender === 'IA' ? 'text-primary' : 'text-secondary';
-                const alignment = sender === 'IA' ? 'text-start' : 'text-end';
-                const messageHtml = `<div class="${alignment}"><small class="fw-bold ${senderClass}">${sender}:</small> ${message}</div>`;
-                chatBox.append(messageHtml);
-                chatBox.scrollTop(chatBox[0].scrollHeight); // Scroll para o final
+        // recupera o token antiforgery a partir do campo hidden gerado por @Html.AntiForgeryToken()
+        function getAntiForgeryToken() {
+            const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+            return tokenInput ? tokenInput.value : '';
+        }
+
+        // append de mensagem no chat-box
+        function appendMessage(text, isUser = false) {
+            const chat = document.getElementById('chat-box');
+            const p = document.createElement('p');
+            p.innerText = text;
+            p.className = isUser ? 'fw-bold' : 'text-secondary';
+            chat.appendChild(p);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        // envia pergunta para o endpoint /CallRequest/Chat
+        async function sendQuestionToAssistant(message) {
+            const url = '@Url.Action("Chat", "CallRequest")';
+            const payload = { message: message };
+
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': getAntiForgeryToken() // header com token antiforgery
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) throw new Error('Falha na requisição ao assistente.');
+
+                const data = await res.json();
+                return data.response;
+            } catch (err) {
+                return 'Erro ao contatar o assistente: ' + err.message;
+            }
+        }
+
+        // cria o chamado via CreateAjax
+        async function createCallAjax(description) {
+            const url = '@Url.Action("CreateAjax", "CallRequest")';
+            const payload = { description: description };
+
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'RequestVerificationToken': getAntiForgeryToken()
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) {
+                    const txt = await res.text();
+                    throw new Error('Erro ao criar chamado: ' + txt);
+                }
+
+                const data = await res.json();
+                return data; // { success: true, callId: ... }
+            } catch (err) {
+                return { success: false, error: err.message };
+            }
+        }
+
+        document.getElementById('send-button').addEventListener('click', async function () {
+            const message = document.getElementById('user-message').value.trim();
+            if (!message) return;
+
+            appendMessage('Você: ' + message, true);
+            document.getElementById('user-message').value = '';
+
+            // pergunta ao assistente
+            const response = await sendQuestionToAssistant(message);
+            appendMessage('Assistente: ' + response, false);
+        });
+
+        // botão que também cria o chamado (usar quando o usuário quiser persistir como Chamado)
+        document.getElementById('create-call-button').addEventListener('click', async function () {
+            // CORREÇÃO: Pega o valor do campo de entrada de texto (user-message)
+            const description = document.getElementById('user-message').value.trim();
+
+            if (!description) {
+                if (!confirm('Descrição vazia. Deseja criar um chamado com descrição padrão?')) return;
             }
 
-            // Evento de clique no botão Enviar
-            $('#send-button').click(function () {
-                sendMessage();
-            });
-
-            // Evento de tecla Enter no campo de mensagem
-            $('#user-message').keypress(function (e) {
-                if (e.which === 13) { // 13 é o código da tecla Enter
-                    e.preventDefault(); // Previne a submissão do formulário
-                    sendMessage();
-                }
-            });
-
-            function sendMessage() {
-                const userMessage = $('#user-message').val();
-                if (userMessage.trim() === '') return;
-
-                appendMessage('Você', userMessage);
-                $('#user-message').val(''); // Limpa o campo
-
-                // Envia a mensagem para o Controller
-                $.ajax({
-                    url: '@Url.Action("Chat", "CallRequest")',
-                    type: 'POST',
-                    contentType: 'application/json',
-                    data: JSON.stringify({ message: userMessage }),
-                    success: function (data) {
-                        appendMessage('IA', data.response);
-                    },
-                    error: function () {
-                        appendMessage('IA', 'Desculpe, houve um erro ao conectar com o assistente de IA.');
-                    }
-                });
+            // Cria o chamado no servidor
+            const result = await createCallAjax(description);
+            if (result.success) {
+                appendMessage('Sistema: Chamado criado com sucesso! ID = ' + result.callId, false);
+                // Opcional: Limpar o campo após a criação
+                document.getElementById('user-message').value = '';
+            } else {
+                appendMessage('Sistema: Erro ao criar chamado: ' + (result.error || 'desconhecido'), false);
             }
         });
     </script>

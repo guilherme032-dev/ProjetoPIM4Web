@@ -1,7 +1,7 @@
-@model ProjetoPIM4.Models.ProductService
+@model ProjetoPIM4Web.Models.Product
 
 @{
-    ViewData["Title"] = "Editar Produto/Serviço";
+    ViewData["Title"] = "Editar Produto";
 }
 
 <h1>Editar</h1>
@@ -27,6 +27,11 @@
                 <label asp-for="Description" class="control-label"></label>
                 <textarea asp-for="Description" class="form-control"></textarea>
                 <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <textarea asp-for="Price" class="form-control"></textarea>
+                <span asp-validation-for="Price" class="text-danger"></span>
             </div>
             <div class="form-group form-check">
                 <label class="form-check-label">

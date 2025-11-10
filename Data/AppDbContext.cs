@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using ProjetoPIM4.Models;
 using ProjetoPIM4Web.Models;
 
 namespace ProjetoPIM4Web.Data
@@ -12,7 +11,7 @@ namespace ProjetoPIM4Web.Data
         {
         }
 
-        public DbSet<ProductService> ProductServices { get; set; } // Adicione esta linha
+        public DbSet<Product> Products { get; set; }
         public DbSet<Call> Calls { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
@@ -27,10 +26,10 @@ namespace ProjetoPIM4Web.Data
 
             // Configuração para a chave estrangeira de ProductService em Call
             builder.Entity<Call>()
-                .HasOne(c => c.ProductService)
+                .HasOne(c => c.Product) // NOVO: Referência ao modelo Product
                 .WithMany()
                 .HasForeignKey(c => c.ProductServiceId)
-                .OnDelete(DeleteBehavior.Restrict); // Ou .Cascade, dependendo da regra de negócio
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

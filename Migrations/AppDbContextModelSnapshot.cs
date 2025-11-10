@@ -155,7 +155,7 @@ namespace ProjetoPIM4Web.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("ProjetoPIM4.Models.Call", b =>
+            modelBuilder.Entity("ProjetoPIM4Web.Models.Call", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -180,9 +180,8 @@ namespace ProjetoPIM4Web.Migrations
                     b.Property<int>("ProductServiceId")
                         .HasColumnType("int");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -202,7 +201,7 @@ namespace ProjetoPIM4Web.Migrations
                     b.ToTable("Calls");
                 });
 
-            modelBuilder.Entity("ProjetoPIM4.Models.ProductService", b =>
+            modelBuilder.Entity("ProjetoPIM4Web.Models.Product", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -210,25 +209,49 @@ namespace ProjetoPIM4Web.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Category")
-                        .HasColumnType("int");
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("Category");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasColumnType("varchar(500)")
+                        .HasColumnName("Description");
+
+                    b.Property<DateTime>("FabricationDate")
+                        .HasColumnType("date")
+                        .HasColumnName("FabricationDate");
+
+                    b.Property<bool>("InStock")
+                        .HasColumnType("bit")
+                        .HasColumnName("InStock");
 
                     b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
+                        .HasColumnType("bit")
+                        .HasColumnName("IsActive");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("Name");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(10, 2)")
+                        .HasColumnName("Price");
+
+                    b.Property<string>("ProductId")
+                        .IsRequired()
+                        .HasColumnType("varchar(50)")
+                        .HasColumnName("ProductId");
+
+                    b.Property<DateTime?>("ValidityDate")
+                        .HasColumnType("date")
+                        .HasColumnName("ValidityDate");
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductServices");
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("ProjetoPIM4Web.Models.Users", b =>
@@ -364,9 +387,9 @@ namespace ProjetoPIM4Web.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("ProjetoPIM4.Models.Call", b =>
+            modelBuilder.Entity("ProjetoPIM4Web.Models.Call", b =>
                 {
-                    b.HasOne("ProjetoPIM4.Models.ProductService", "ProductService")
+                    b.HasOne("ProjetoPIM4Web.Models.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductServiceId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -378,7 +401,7 @@ namespace ProjetoPIM4Web.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("ProductService");
+                    b.Navigation("Product");
 
                     b.Navigation("User");
                 });

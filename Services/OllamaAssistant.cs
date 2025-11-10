@@ -1,4 +1,3 @@
-// /home/ubuntu/upload/OllamaAssistant.cs
 using OllamaSharp;
 using OllamaSharp.Models;
 using System;
@@ -10,8 +9,8 @@ namespace ProjetoPIM4Web.Services
     public class OllamaAssistant
     {
         private readonly OllamaApiClient _client;
-        private readonly string _model = "llama2"; // Modelo padrão, pode ser configurado
-        private readonly string _systemMessage = "Você é um assistente de helpdesk amigável e prestativo, integrado a um sistema de Helpdesk ASP.NET Core MVC. Sua função é auxiliar o usuário a entender o funcionamento do sistema, tirar dúvidas sobre a navegação e ajudar a formular uma solicitação de chamado clara e completa. Mantenha as respostas concisas e focadas no contexto do Helpdesk. Se o usuário pedir para criar um chamado, instrua-o a preencher o formulário na tela.";
+        private readonly string _model = "llama3.2"; // Modelo padrão, alterado conforme solicitação
+        private readonly string _systemMessage = "Você é um assistente de suporte técnico. Sua função é analisar a descrição do problema fornecida pelo usuário e sugerir uma solução inicial ou categorizar o chamado. Responda de forma concisa e útil.";
 
         // Construtor usando Uri (forma compatível com as versões do OllamaSharp)
         public OllamaAssistant(string ollamaHost = "http://localhost:11434")
@@ -29,14 +28,14 @@ namespace ProjetoPIM4Web.Services
                 Model = _model,
                 Prompt = userMessage,
                 System = _systemMessage,
-                Stream = false // se quiser streaming, coloque true e trate o IAsyncEnumerable
+                Stream = false // Não usar stream para simplificar a resposta
             };
 
             try
             {
                 var sb = new StringBuilder();
 
-                // GenerateAsync ou Generate(...) retorna um IAsyncEnumerable de partes
+                // GenerateAsync retorna um IAsyncEnumerable de partes
                 await foreach (var part in _client.GenerateAsync(request))
                 {
                     if (part?.Response != null)
@@ -50,8 +49,12 @@ namespace ProjetoPIM4Web.Services
             }
             catch (Exception ex)
             {
+
+                // Mensagem de erro útil para o usuário
                 return $"Erro ao conectar com o assistente de IA (Ollama): {ex.Message}. Verifique se o servidor Ollama está em execução e se o modelo '{_model}' está instalado.";
             }
         }
     }
 }
+    
+

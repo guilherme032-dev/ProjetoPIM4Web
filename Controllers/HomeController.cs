@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using ProjetoPIM4Web.Models;
 using ProjetoPIM4Web.Data;
 using Microsoft.EntityFrameworkCore;
-using ProjetoPIM4.Models;
 using Microsoft.AspNetCore.Identity;
 using System.Linq;
 using System.Threading.Tasks;
@@ -26,8 +25,8 @@ namespace ProjetoPIM4Web.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var activeServices = await _context.ProductServices.Where(ps => ps.IsActive).ToListAsync();
-            return View(activeServices);
+            var products = await _context.Products.ToListAsync();
+            return View(products);
         }
 
         [Authorize]
